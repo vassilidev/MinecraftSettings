@@ -1,0 +1,20 @@
+# Recolourful Containers : ouvre chaque bloc pour voir son interface coloree
+setblock ~12 ~ ~6 chest[facing=north]
+setblock ~13 ~ ~6 barrel[facing=up]
+setblock ~14 ~ ~6 furnace[facing=north,lit=true]
+setblock ~15 ~ ~6 blast_furnace[facing=north]
+setblock ~16 ~ ~6 smoker[facing=north]
+setblock ~17 ~ ~6 brewing_stand
+setblock ~18 ~ ~6 hopper
+setblock ~19 ~ ~6 dispenser[facing=north]
+setblock ~12 ~ ~8 crafting_table
+setblock ~13 ~ ~8 enchanting_table
+setblock ~14 ~ ~8 anvil
+setblock ~15 ~ ~8 smithing_table
+setblock ~16 ~ ~8 loom
+setblock ~17 ~ ~8 grindstone[face=floor]
+setblock ~18 ~ ~8 stonecutter
+setblock ~19 ~ ~8 cartography_table
+setblock ~12 ~1 ~8 ender_chest[facing=north]
+setblock ~19 ~1 ~6 purple_shulker_box
+setblock ~16 ~1 ~6 crafter

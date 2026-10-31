@@ -1,0 +1,114 @@
+﻿MINECRAFT 26.3 - BEAU & FLUIDE : LISTE COMPLETE
+Fabric Loader 0.19.5 - Minecraft 26.3
+Tous les fichiers viennent de Modrinth (liens ci-dessous).
+
+=== mods/  (a mettre dans le dossier mods) - 21 fichiers ===
+- [EMF] Entity Model Features 3.3.12-fabric-26.3
+    fichier : entity_model_features-3.3.12-26.3-fabric.jar
+    lien    : https://modrinth.com/project/entity-model-features
+- [ETF] Entity Texture Features 7.2.6-fabric-26.3
+    fichier : entity_texture_features-7.2.6-26.3-fabric.jar
+    lien    : https://modrinth.com/project/entitytexturefeatures
+- 3D Skin Layers 1.11.4
+    fichier : skinlayers3d-fabric-1.11.4-mc26.3.jar
+    lien    : https://modrinth.com/project/3dskinlayers
+- AmbientSounds 6.3.11
+    fichier : AmbientSounds_FABRIC_v6.3.11_mc26.3.jar
+    lien    : https://modrinth.com/project/ambientsounds
+- Continuity 3.0.1+26.3
+    fichier : continuity-3.0.1+26.3.jar
+    lien    : https://modrinth.com/project/continuity
+- CreativeCore 2.14.24
+    fichier : CreativeCore_FABRIC_v2.14.24_mc26.3.jar
+    lien    : https://modrinth.com/project/creativecore
+- Distant Horizons 3.3.4-26.3
+    fichier : DistantHorizons-3.3.4-26.3-fabric-neoforge.jar
+    lien    : https://modrinth.com/project/distanthorizons
+- Entity Culling 1.11.3
+    fichier : entityculling-fabric-1.11.3-mc26.3.jar
+    lien    : https://modrinth.com/project/entityculling
+- Fabric API 0.165.0+26.3
+    fichier : fabric-api-0.165.0+26.3.jar
+    lien    : https://modrinth.com/project/fabric-api
+- Fabric Language Kotlin 1.14.2+kotlin.2.4.21
+    fichier : fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar
+    lien    : https://modrinth.com/project/fabric-language-kotlin
+- FerriteCore 9.0.0-fabric
+    fichier : ferritecore-9.0.0-fabric.jar
+    lien    : https://modrinth.com/project/ferrite-core
+- Flashback 0.43.6
+    fichier : Flashback-0.43.6-for-MC26.3.jar
+    lien    : https://modrinth.com/project/flashback
+- Freecam 1.5.1
+    fichier : freecam-fabric-1.5.1+mc26.3.jar
+    lien    : https://modrinth.com/project/freecam
+- ImmediatelyFast 1.17.1+26.3-fabric
+    fichier : ImmediatelyFast-Fabric-1.17.1+26.3.jar
+    lien    : https://modrinth.com/project/immediatelyfast
+- Iris Shaders 1.11.7+26.3-fabric
+    fichier : iris-fabric-1.11.7+mc26.3.jar
+    lien    : https://modrinth.com/project/iris
+- Lithium mc26.3-0.26.3-fabric
+    fichier : lithium-fabric-0.26.3+mc26.3.jar
+    lien    : https://modrinth.com/project/lithium
+- Mod Menu 21.0.0
+    fichier : modmenu-21.0.0.jar
+    lien    : https://modrinth.com/project/modmenu
+- Particle Rain v4.0.2+26.3-fabric
+    fichier : particlerain-4.0.2+26.3-fabric.jar
+    lien    : https://modrinth.com/project/particle-rain
+- Sodium mc26.3-0.9.3-beta.1-fabric
+    fichier : sodium-fabric-0.9.3-beta.1%2Bmc26.3.jar
+    lien    : https://modrinth.com/project/sodium
+- YetAnotherConfigLib (YACL) 3.9.7+26.3-fabric
+    fichier : yet_another_config_lib_v3-3.9.7+26.3-fabric.jar
+    lien    : https://modrinth.com/project/yacl
+- Zoomify (Zoom) 2.17.0+mc26.3
+    fichier : zoomify-2.17.0+mc26.3-universal.jar
+    lien    : https://modrinth.com/project/zoomify
+
+=== resourcepacks/  (a mettre dans le dossier resourcepacks) - 7 fichiers ===
+- (Bee's) Fancy Crops 1.3
+    fichier : Fancy Crops v1.3.zip
+    lien    : https://modrinth.com/project/fancy-crops
+- Better Lanterns 1.4.0-mc26.2+26.3
+    fichier : Better Lanterns v1.4.0 - 26.2+26.3.zip
+    lien    : https://modrinth.com/project/better-lanterns
+- Faithful 32x 26.3-september-2026
+    fichier : Faithful 32x - 26.3.zip
+    lien    : https://modrinth.com/project/faithful-32x
+- Fresh Animations 1.11.1
+    fichier : FreshAnimations_v1.11.1_26.1+.zip
+    lien    : https://modrinth.com/project/fresh-animations
+- Low On Fire 26.3
+    fichier : LowOnFire v26.3.zip
+    lien    : https://modrinth.com/project/low-on-fire
+- Recolourful Containers GUI + HUD 3.1.4
+    fichier : Recolourful Containers 3.1.4.zip
+    lien    : https://modrinth.com/project/recolourful-containers-gui
+- Visual: Armor Trims 4.3
+    fichier : visual_armor_trims_4.3.zip
+    lien    : https://modrinth.com/project/visual-armor-trims
+
+=== shaderpacks/  (a mettre dans le dossier shaderpacks) - 1 fichiers ===
+- Complementary Shaders - Reimagined r5.9.3
+    fichier : ComplementaryReimagined_r5.9.3.zip
+    lien    : https://modrinth.com/project/complementary-reimagined
+
+=== Reglages (dossier overrides/) ===
+- overrides/config/      -> copier dans le dossier config du jeu
+- overrides/shaderpacks/ -> reglages du shader (profil HIGH, ombres 160)
+- overrides/options.txt  -> touches, video, ordre des packs
+
+Ordre des packs (du plus prioritaire au moins prioritaire) :
+  1. Recolourful Containers GUI + HUD
+  2. Low On Fire
+  3. Visual: Armor Trims
+  4. Better Lanterns
+  5. Fancy Crops
+  6. Fresh Animations
+  7. Faithful 32x
+  8. Glass Pane Culling Fix (integre a Continuity)
+
+Installation automatique : install.bat (Windows) ou bash install.sh (macOS/Linux).
+Explications completes : README.md

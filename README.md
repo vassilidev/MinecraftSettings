@@ -37,6 +37,17 @@ Glisse le fichier **`Minecraft-26.3-Beau-et-Fluide.mrpack`** dans le launcher. I
 
 ---
 
+## Vitrine : voir tout le pack en une commande
+Le datapack **`vitrine-datapack`** construit une zone d'exposition d'environ 40×40 blocs. Chaque élément du pack y a sa section, avec un panneau flottant : verre connecté, lanternes 3D, interfaces colorées, cultures, animaux et monstres animés, armures ornées, feu, et bassin pour les reflets du shader.
+
+1. Crée un monde en **Créatif**, avec les **commandes activées**.
+2. Copie le dossier `vitrine-datapack` dans `saves/<ton monde>/datapacks/` (ou glisse `vitrine-datapack.zip` dans l'écran **Packs de données** à la création du monde).
+3. En jeu, tape `/reload`, place-toi sur un terrain plat, puis tape `/function vitrine:construire`. La vitrine se construit devant toi, vers le sud.
+
+`/function vitrine:reconstruire` refait la vitrine au même endroit. Tu reçois aussi trois armures ornées pour voir Visual Armor Trims dans l'inventaire. Pour tester Particle Rain : `/weather rain`.
+
+---
+
 ## Touches
 
 | Touche | Action |
