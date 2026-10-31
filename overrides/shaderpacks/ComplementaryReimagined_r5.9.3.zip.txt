@@ -1,0 +1,2 @@
+#Sat Oct 31 10:30:08 CET 2026
+shadowDistance=160.0
