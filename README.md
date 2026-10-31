@@ -1,153 +1,287 @@
-# Minecraft 26.3 – Beau & Fluide
+<div align="center">
 
-Un pack **Fabric 26.3** prêt à l'emploi : shaders, vue très lointaine avec Distant Horizons, textures Faithful 32x et animations, tout en restant **fluide pour jouer et streamer**.
+# 🌄 Minecraft Settings 26.3
 
-Calibré sur une RTX 2070, un Ryzen 7 2700X et 16 Go de RAM : environ **100 FPS en shaders HIGH** avec environ 3000 blocs de vue.
+**Shaders · Vue à 3000 blocs · Textures HD · Mobs animés**
+<br>
+Pensé pour **jouer et streamer** sans sacrifier les FPS.
 
-> Le pack ne contient **aucun fichier de mod ni de pack de textures**. Plusieurs auteurs interdisent la redistribution, donc l'installateur télécharge chaque fichier **directement depuis Modrinth** et vérifie son empreinte SHA-512. Tu obtiens exactement les mêmes versions, légalement.
+![Minecraft](https://img.shields.io/badge/Minecraft-26.3-62B47A?style=for-the-badge)
+![Fabric](https://img.shields.io/badge/Fabric-0.19.5-DBB68B?style=for-the-badge)
+![Mods](https://img.shields.io/badge/Mods-21-5865F2?style=for-the-badge)
+![Packs](https://img.shields.io/badge/Packs-7-E67E22?style=for-the-badge)
+![OS](https://img.shields.io/badge/Windows%20·%20macOS%20·%20Linux-gray?style=for-the-badge)
 
----
-
-## Installation (2 minutes)
-
-### Prérequis
-- Un launcher avec une version **Fabric 26.3** (Fabric Loader **0.19.5** ou plus récent). Exemples : TLauncher (version « Fabric 26.3 »), le launcher officiel avec l'installateur Fabric, Prism Launcher ou Modrinth App.
-- Lance cette version **une fois** puis ferme le jeu, pour que son dossier existe.
-
-Télécharge le dépôt depuis la page **Releases**, ou avec le bouton vert **Code → Download ZIP**, puis dézippe-le n'importe où. **Ferme Minecraft** avant d'installer.
-
-### Windows
-1. Double-clique sur **`install.bat`**.
-2. Choisis le dossier du jeu dans la liste. Avec TLauncher, c'est en général `...\.minecraft\versions\<ta version Fabric>`.
-3. Lance ta version Fabric 26.3. C'est fini.
-
-### macOS / Linux
-Ouvre un terminal dans le dossier dézippé, lance la commande ci-dessous, puis choisis le dossier du jeu :
-```bash
-bash install.sh
-```
-Le dossier du jeu est par défaut `~/Library/Application Support/minecraft` sur macOS et `~/.minecraft` sur Linux.
-
-### Bon à savoir
-- L'installateur **sauvegarde d'abord** tes anciens `mods`, `config` et `options.txt` dans un dossier `backup-<date>`.
-- Pour garder tes propres touches et réglages vidéo : `install.bat -KeepOptions` (Windows) ou `bash install.sh --keep-options` (macOS / Linux).
-
-### Avec Modrinth App ou Prism Launcher (tous systèmes)
-Glisse le fichier **`Minecraft-26.3-Beau-et-Fluide.mrpack`** dans le launcher. Il crée l'instance tout seul.
+</div>
 
 ---
 
-## Vitrine : voir tout le pack en une commande
-Le datapack **`vitrine-datapack`** construit une zone d'exposition d'environ 40×40 blocs. Chaque élément du pack y a sa section, avec un panneau flottant : verre connecté, lanternes 3D, interfaces colorées, cultures, animaux et monstres animés, armures ornées, feu, et bassin pour les reflets du shader.
+## ⚡ Installation en 3 étapes
 
-1. Crée un monde en **Créatif**, avec les **commandes activées**.
-2. Copie le dossier `vitrine-datapack` dans `saves/<ton monde>/datapacks/` (ou glisse `vitrine-datapack.zip` dans l'écran **Packs de données** à la création du monde).
-3. En jeu, tape `/reload`, place-toi sur un terrain plat, puis tape `/function vitrine:construire`. La vitrine se construit devant toi, vers le sud.
+> **Avant de commencer :** il te faut une version **Fabric 26.3** dans ton launcher (TLauncher, launcher officiel, Prism…). Lance-la **une fois**, puis **ferme le jeu**.
 
-`/function vitrine:reconstruire` refait la vitrine au même endroit. Tu reçois aussi trois armures ornées pour voir Visual Armor Trims dans l'inventaire. Pour tester Particle Rain : `/weather rain`.
+| | Étape | Comment |
+|:-:|---|---|
+| **1** | 📥 **Télécharger** | Bouton vert **`<> Code`** → **Download ZIP**, puis dézippe |
+| **2** | ▶️ **Installer** | 🪟 **Windows** : double-clic sur **`install.bat`**<br>🍎🐧 **macOS / Linux** : `bash install.sh` dans un terminal |
+| **3** | 🎮 **Jouer** | Choisis ton dossier de jeu dans la liste, puis lance Fabric 26.3 |
+
+C'est tout. L'installateur **sauvegarde d'abord tes anciens fichiers** dans un dossier `backup-<date>`, puis télécharge tout depuis Modrinth et applique les réglages.
+
+<details>
+<summary>💡 <b>Tu utilises Prism Launcher ou Modrinth App ?</b></summary>
+
+<br>
+
+Glisse simplement **`MinecraftSettings-26.3.mrpack`** dans le launcher. Il crée l'instance tout seul, rien d'autre à faire.
+</details>
+
+<details>
+<summary>💡 <b>Garder tes propres touches et réglages vidéo</b></summary>
+
+<br>
+
+- Windows : `install.bat -KeepOptions`
+- macOS / Linux : `bash install.sh --keep-options`
+</details>
+
+<details>
+<summary>💡 <b>Installer à la main, sans script</b></summary>
+
+<br>
+
+Ouvre **[`LISTE.txt`](LISTE.txt)** : tous les fichiers y sont classés par dossier (`mods/`, `resourcepacks/`, `shaderpacks/`) avec leur lien de téléchargement. Copie ensuite le contenu de `overrides/` dans ton dossier de jeu.
+</details>
 
 ---
 
-## Touches
+## 🎮 Les touches
 
 | Touche | Action |
-|---|---|
-| **F** (maintenir) | Zoom (la molette ajuste le zoom) |
-| **V** | Échanger l'objet de la main secondaire (remplace F) |
-| **J** | Freecam (caméra libre) |
-| **K** | Activer / désactiver les shaders |
-| **R** | Recharger le shader |
-| **F11** | Plein écran |
-| **Échap → Flashback** | Démarrer ou arrêter l'enregistrement d'un replay |
+|:-:|---|
+| <kbd>F</kbd> | 🔍 **Zoom** (maintenir, la molette règle le zoom) |
+| <kbd>V</kbd> | 🤚 Échanger l'objet de la main secondaire |
+| <kbd>J</kbd> | 🎥 **Freecam** (caméra libre) |
+| <kbd>K</kbd> | ✨ Activer / désactiver les shaders |
+| <kbd>F11</kbd> | 🖥️ Plein écran |
+| <kbd>Échap</kbd> → **Flashback** | ⏺️ Enregistrer un replay |
 
 ---
 
-## Ce que contient le pack, et à quoi ça sert
+## ✨ Ce que tu obtiens
 
-### Performance (le moteur)
-| Mod | Rôle |
-|---|---|
-| **Sodium** | Remplace le moteur de rendu de Minecraft. FPS multipliés par 2 à 3. |
-| **Lithium** | Optimise la logique du jeu (IA, physique, chunks) sans changer le gameplay. |
-| **FerriteCore** | Réduit fortement la RAM utilisée. |
-| **ImmediatelyFast** | Accélère l'affichage de l'interface, du texte et des entités. |
-| **Entity Culling** | N'affiche pas les mobs et coffres cachés derrière des murs. |
+<table>
+<tr>
+<td width="50%" valign="top">
 
-### Graphismes
-| Élément | Rôle |
-|---|---|
-| **Iris** | Permet d'utiliser des shaders avec Sodium. |
-| **Complementary Reimagined** *(shader)* | Lumière, ombres, eau et ciel magnifiques, en gardant le style Minecraft. Profil **HIGH**, distance des ombres réduite à 160 pour gagner des FPS. |
-| **Distant Horizons** | Affiche le paysage très loin (192 chunks, environ 3000 blocs) grâce à des versions simplifiées du terrain. Compatible avec le shader. |
-| **Continuity** | Textures connectées : verre sans bordures, bibliothèques et autres. Utilisé par Faithful. |
-| **EMF + ETF** | Permettent les modèles et textures animés ou variés des mobs (nécessaires pour Fresh Animations). |
-| **3D Skin Layers** | Les couches de ton skin s'affichent en relief 3D. |
-| **Particle Rain** | Une pluie et une neige bien plus belles, avec des éclaboussures. |
+### 🌅 Graphismes
+- **Shader Complementary** : lumière, ombres, eau et ciel réalistes
+- **Distant Horizons** : tu vois jusqu'à environ **3000 blocs**
+- **Faithful 32x** : textures vanilla, deux fois plus détaillées
+- **Verre connecté**, sans bordures
+- **Pluie et neige** bien plus belles
 
-### Packs de ressources (du plus prioritaire au moins prioritaire)
-| Pack | Rôle |
-|---|---|
-| **Recolourful Containers GUI + HUD** | Interfaces colorées : chaque coffre, four ou alambic a sa couleur. |
-| **Low On Fire** | Les flammes prennent moins de place à l'écran quand tu brûles. |
-| **Visual: Armor Trims** | On voit les ornements d'armure sur l'icône dans l'inventaire. |
-| **Better Lanterns** | Lanternes en 3D, plus détaillées. |
-| **Fancy Crops** | Cultures plus jolies et en relief. |
-| **Fresh Animations** | Les mobs clignent des yeux, respirent et bougent de façon naturelle. |
-| **Faithful 32x** | Les textures vanilla, deux fois plus détaillées. La base du pack. |
-| **Glass Pane Culling Fix** *(intégré à Continuity)* | Corrige les faces internes des vitres connectées. |
+</td>
+<td width="50%" valign="top">
 
-### Pour les vidéos et les lives
-| Mod | Rôle |
-|---|---|
-| **Flashback** | Enregistre tes sessions pour les rejouer ensuite avec une caméra libre et faire des plans cinématiques, avec les shaders. |
-| **Zoomify** | Zoom fluide façon OptiFine. |
-| **Freecam** | Caméra libre pour filmer tes constructions. |
+### 🐄 Vie & ambiance
+- **Mobs animés** : ils clignent des yeux, respirent, tournent la tête
+- **Skin en 3D**
+- **Sons d'ambiance** selon le biome
+- **Cultures, lanternes et armures** retravaillées
+- **Interfaces colorées** pour les coffres, fours…
 
-### Ambiance
-| Mod | Rôle |
-|---|---|
-| **AmbientSounds** | Sons d'ambiance selon le biome, l'heure et la météo (forêt, grottes, océan…). |
+</td>
+</tr>
+<tr>
+<td valign="top">
 
-### Bibliothèques (nécessaires, rien à faire)
-**Fabric API**, **Fabric Language Kotlin** (pour Zoomify), **YACL** (menus de config), **CreativeCore** (pour AmbientSounds), **Mod Menu** (bouton « Mods » pour configurer chaque mod).
+### 🚀 Performance
+- **Sodium** : FPS ×2 à ×3
+- **Lithium, FerriteCore, ImmediatelyFast, Entity Culling** : moins de RAM, moins de calcul
+- Environ **100 FPS en shaders HIGH** sur une RTX 2070
+
+</td>
+<td valign="top">
+
+### 🎬 Pour YouTube & Twitch
+- **Flashback** : rejoue ta session et fais des plans cinématiques
+- **Zoomify** : zoom fluide façon OptiFine
+- **Freecam** : filme tes constructions
+- **Feu discret à l'écran** quand tu brûles
+
+</td>
+</tr>
+</table>
 
 ---
 
-## Réglages appliqués (et pourquoi)
+## 🏛️ La vitrine : tout voir en une commande
+
+Un datapack construit une **zone d'exposition** avec chaque élément du pack, et un panneau explicatif au-dessus de chacun.
+
+1. Crée un monde en **Créatif** avec les **commandes activées**.
+2. Glisse **`vitrine-datapack.zip`** dans l'écran **Packs de données** à la création du monde.<br>
+   Ou copie le dossier `vitrine-datapack` dans `saves/<ton monde>/datapacks/`.
+3. En jeu : `/reload`, puis place-toi sur un terrain plat et tape :
+
+```
+/function vitrine:construire
+```
+
+La vitrine apparaît devant toi, vers le sud. Pour la refaire au même endroit : `/function vitrine:reconstruire`. Pour voir la pluie : `/weather rain`.
+
+---
+
+## 📦 Le détail du pack
+
+<details>
+<summary><b>🚀 Performance</b> (5 mods)</summary>
+
+<br>
+
+| Mod | À quoi il sert |
+|---|---|
+| [Sodium](https://modrinth.com/mod/sodium) | Nouveau moteur de rendu, FPS ×2 à ×3 |
+| [Lithium](https://modrinth.com/mod/lithium) | Optimise l'IA, la physique et les chunks, sans changer le gameplay |
+| [FerriteCore](https://modrinth.com/mod/ferrite-core) | Réduit fortement la RAM utilisée |
+| [ImmediatelyFast](https://modrinth.com/mod/immediatelyfast) | Accélère l'affichage de l'interface et des entités |
+| [Entity Culling](https://modrinth.com/mod/entityculling) | N'affiche pas ce qui est caché derrière les murs |
+</details>
+
+<details>
+<summary><b>🌅 Graphismes</b> (7 mods + 1 shader)</summary>
+
+<br>
+
+| Élément | À quoi il sert |
+|---|---|
+| [Iris](https://modrinth.com/mod/iris) | Permet d'utiliser des shaders avec Sodium |
+| [Complementary Reimagined](https://modrinth.com/shader/complementary-reimagined) | Le shader. Profil **HIGH**, ombres à 160 pour gagner des FPS |
+| [Distant Horizons](https://modrinth.com/mod/distanthorizons) | Vue lointaine (192 chunks, environ 3000 blocs), compatible avec le shader |
+| [Continuity](https://modrinth.com/mod/continuity) | Textures connectées (verre, bibliothèques…) |
+| [EMF](https://modrinth.com/mod/entity-model-features) + [ETF](https://modrinth.com/mod/entitytexturefeatures) | Modèles et textures animés des mobs |
+| [3D Skin Layers](https://modrinth.com/mod/3dskinlayers) | Ton skin en relief |
+| [Particle Rain](https://modrinth.com/mod/particle-rain) | Pluie et neige réalistes |
+</details>
+
+<details>
+<summary><b>🎨 Packs de ressources</b> (7 packs, du plus prioritaire au moins prioritaire)</summary>
+
+<br>
+
+| # | Pack | À quoi il sert |
+|:-:|---|---|
+| 1 | [Recolourful Containers](https://modrinth.com/resourcepack/recolourful-containers-gui) | Une couleur d'interface par conteneur |
+| 2 | [Low On Fire](https://modrinth.com/resourcepack/low-on-fire) | Flammes plus discrètes à l'écran |
+| 3 | [Visual: Armor Trims](https://modrinth.com/resourcepack/visual-armor-trims) | Ornements visibles sur les icônes d'armure |
+| 4 | [Better Lanterns](https://modrinth.com/resourcepack/better-lanterns) | Lanternes en 3D |
+| 5 | [Fancy Crops](https://modrinth.com/resourcepack/fancy-crops) | Cultures en relief |
+| 6 | [Fresh Animations](https://modrinth.com/resourcepack/fresh-animations) | Mobs animés naturellement |
+| 7 | [Faithful 32x](https://modrinth.com/resourcepack/faithful-32x) | La base : textures vanilla en HD |
+| – | Glass Pane Culling Fix | Inclus dans Continuity, corrige l'intérieur des vitres |
+</details>
+
+<details>
+<summary><b>🎬 Vidéo & ambiance</b> (4 mods)</summary>
+
+<br>
+
+| Mod | À quoi il sert |
+|---|---|
+| [Flashback](https://modrinth.com/mod/flashback) | Replays et plans cinématiques, avec les shaders |
+| [Zoomify](https://modrinth.com/mod/zoomify) | Zoom fluide |
+| [Freecam](https://modrinth.com/mod/freecam) | Caméra libre |
+| [AmbientSounds](https://modrinth.com/mod/ambientsounds) | Sons d'ambiance selon le biome, l'heure et la météo |
+</details>
+
+<details>
+<summary><b>📚 Bibliothèques</b> (5 mods, nécessaires, rien à faire)</summary>
+
+<br>
+
+[Fabric API](https://modrinth.com/mod/fabric-api) · [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin) · [YACL](https://modrinth.com/mod/yacl) · [CreativeCore](https://modrinth.com/mod/creativecore) · [Mod Menu](https://modrinth.com/mod/modmenu)
+</details>
+
+<details>
+<summary><b>⚙️ Les réglages appliqués, et pourquoi</b></summary>
+
+<br>
 
 | Réglage | Valeur | Pourquoi |
 |---|---|---|
-| Distance de rendu vanilla | 8 chunks | Distant Horizons prend le relais au-delà, ce qui fait gagner beaucoup de FPS. |
-| Distance de simulation | 8 chunks | Moins de calcul pour le processeur. |
-| Distant Horizons | 192 chunks, 6 threads | Vue très lointaine, en laissant de la marge au processeur (pour OBS). |
-| Shader | HIGH, ombres à 160 | Presque aucune différence visible avec 192, environ 10 à 15 % de FPS en plus. |
-| FPS max / VSync | Illimité / désactivée | Le maximum de FPS. |
-| Plein écran | Sans bordure | Alt+Tab instantané et capture OBS fiable. |
+| Distance de rendu | 8 chunks | Distant Horizons prend le relais au-delà, gros gain de FPS |
+| Distance de simulation | 8 chunks | Moins de calcul pour le processeur |
+| Distant Horizons | 192 chunks, 6 threads | Vue très lointaine, avec de la marge pour OBS |
+| Shader | HIGH, ombres 160 | Rendu presque identique, 10 à 15 % de FPS en plus |
+| FPS / VSync | Illimité / Off | Le maximum de fluidité |
+| Plein écran | Sans bordure | Alt+Tab instantané, capture OBS fiable |
 
-**RAM conseillée** dans le launcher : **6 à 8 Go** (sur un PC avec 16 Go).
-
----
-
-## Conseils pour streamer ou enregistrer (OBS)
-- **Enregistrement YouTube :** encodeur NVENC HEVC, CQP 18 à 20, 1080p60, format MKV (puis Fichier → Remuxer en MP4).
-- **Live YouTube :** NVENC H.264, CBR 6000 à 9000 kbps, images clés toutes les 2 s, preset P5.
-- Source **« Capture de jeu »**, et lance OBS en **administrateur**.
-- **Panneau de configuration NVIDIA** → Gérer les paramètres 3D → Paramètres de programme → ajoute le `javaw.exe` utilisé par le jeu, puis règle **Performances maximales**, **VSync désactivée** et **Faible latence activée**.
+💾 **RAM conseillée dans le launcher : 6 à 8 Go** (sur un PC avec 16 Go).
+</details>
 
 ---
 
-## Dépannage
+## 🎥 Streamer ou enregistrer avec OBS
 
-| Problème | Solution |
-|---|---|
-| Crash « incompatible with tlskincape » | TLauncher réinstalle son mod de skin. Dans TLauncher, **décoche l'option skins TL** pour cette version, puis supprime `tl_skin_cape_*.jar` du dossier `mods`. |
-| Crash « Could not find adapter 'kotlin' » | Fabric Language Kotlin manque. Relance `install.bat`. |
-| Deux versions de Fabric API dans `mods` | Garde la plus récente et supprime l'autre. |
-| FPS trop bas | Options → Vidéo → Shader Packs → Paramètres du shader → profil **MEDIUM**. Ou baisse Distant Horizons à 128 (bouton DH dans les options vidéo). |
-| Lent au premier lancement d'un monde | Normal : Distant Horizons génère le paysage lointain, puis ça se stabilise. |
-| Revenir en arrière | Remets le contenu du dossier `backup-<date>` à sa place. |
+| | Enregistrement YouTube | Live YouTube / Twitch |
+|---|---|---|
+| **Encodeur** | NVENC HEVC | NVENC H.264 |
+| **Qualité** | CQP 18 à 20 | CBR 6000 à 9000 kbps |
+| **Format** | MKV, puis Remuxer en MP4 | Images clés : 2 s, preset P5 |
+| **Image** | 1080p · 60 i/s | 1080p · 60 i/s |
+
+- Source **« Capture de jeu »**, et lance OBS **en administrateur**.
+- **Panneau NVIDIA** → Gérer les paramètres 3D → ajoute le `javaw.exe` du jeu, puis règle **Performances maximales**, **VSync Off** et **Faible latence On**.
 
 ---
 
-## Crédits
-Tous les mods, packs et shaders appartiennent à leurs auteurs respectifs et sont téléchargés depuis leur page officielle Modrinth (liens dans `manifest.json`). Ce dépôt ne contient que des fichiers de configuration et un script d'installation. Soutiens les créateurs sur leurs pages.
+## 🛠️ Un souci ?
+
+<details>
+<summary><b>Crash « incompatible with tlskincape »</b> (TLauncher)</summary>
+
+<br>
+
+TLauncher réinstalle son mod de skin à chaque lancement. Dans TLauncher, **décoche l'option skins TL** pour cette version, puis supprime `tl_skin_cape_*.jar` du dossier `mods`.
+</details>
+
+<details>
+<summary><b>Crash « Could not find adapter 'kotlin' »</b></summary>
+
+<br>
+
+Il manque Fabric Language Kotlin. Relance l'installateur.
+</details>
+
+<details>
+<summary><b>Pas assez de FPS</b></summary>
+
+<br>
+
+- Options → Vidéo → Shader Packs → Paramètres du shader → profil **MEDIUM**.
+- Ou baisse Distant Horizons à 128 chunks (bouton DH dans les options vidéo).
+- Au premier lancement d'un monde, c'est normal que ça rame un peu : Distant Horizons génère le paysage lointain.
+</details>
+
+<details>
+<summary><b>Revenir à mon ancienne config</b></summary>
+
+<br>
+
+Remets le contenu du dossier `backup-<date>` (dans ton dossier de jeu) à sa place.
+</details>
+
+---
+
+<div align="center">
+
+### ❤️ Crédits
+
+Tous les mods, packs et shaders appartiennent à leurs auteurs.
+<br>
+Ce dépôt ne contient **que des réglages et un installateur** : chaque fichier est téléchargé depuis sa page officielle **Modrinth**, avec une empreinte vérifiée.
+<br>
+**Soutiens les créateurs sur leurs pages !**
+
+</div>

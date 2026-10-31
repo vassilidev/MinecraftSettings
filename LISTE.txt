@@ -1,4 +1,4 @@
-﻿MINECRAFT 26.3 - BEAU & FLUIDE : LISTE COMPLETE
+Minecraft Settings 26.3 : LISTE COMPLETE
 Fabric Loader 0.19.5 - Minecraft 26.3
 Tous les fichiers viennent de Modrinth (liens ci-dessous).
 

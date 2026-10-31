@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installateur "Minecraft 26.3 - Beau & Fluide" (macOS / Linux)
+# Installateur "Minecraft Settings 26.3" (macOS / Linux)
 # Telecharge les mods / packs depuis Modrinth (hash verifie), puis applique les reglages.
 # Usage : bash install.sh [--game-dir CHEMIN] [--keep-options] [--no-prompt]
 set -u
@@ -29,7 +29,7 @@ else
   sha512() { shasum -a 512 "$1" | cut -d' ' -f1; }
 fi
 
-c_ok "=== Minecraft 26.3 - Beau & Fluide ==="
+c_ok "=== Minecraft Settings 26.3 ==="
 echo "Minecraft 26.3 + Fabric Loader 0.19.5"
 
 # --- 1. Choix du dossier du jeu --------------------------------------------

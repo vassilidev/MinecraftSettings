@@ -1,4 +1,4 @@
-# Installateur "Minecraft 26.3 - Beau & Fluide"
+# Installateur "Minecraft Settings 26.3"
 # Telecharge les mods / packs depuis Modrinth (hash verifie), puis applique les reglages.
 param(
     [string]$GameDir,
