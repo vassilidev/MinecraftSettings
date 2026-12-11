@@ -1,0 +1,26 @@
+{
+  "files": [
+    {
+      "dir": "mods",
+      "name": "renderscale-2.0.0-beta.1-fabric+26.3.jar",
+      "title": "RenderScale",
+      "version": "2.0.0-beta.1",
+      "url": "https://cdn.modrinth.com/data/Va8PJBFX/versions/5vAF6Ow0/renderscale-2.0.0-beta.1-fabric%2B26.3.jar",
+      "sha512": "bf7f97a5e0f34be6e8f5eb450d6503ff384e14c218ce1dc4bfcb57bd30c0d26780518786d668f497bb50015c7684b33eceddbe6ae9295da956c6956882e1f638",
+      "size": 156588,
+      "modrinth": "https://modrinth.com/project/renderscale",
+      "license": "MIT"
+    },
+    {
+      "dir": "resourcepacks",
+      "name": "Vanilla Experience+ v2.1.zip",
+      "title": "Vanilla Experience+",
+      "version": "v2.1",
+      "url": "https://cdn.modrinth.com/data/8bf2GogI/versions/mkAZb0Yd/%C2%A76%C2%A7lVanilla%20Experience%2B%C2%A70.zip",
+      "sha512": "5f3ccfa95be1539098605ac32d07e00ca507dbbddfa40dbf552347c6fec79ea52737b3b861355fbf4506fff220f5108aee9f7ead36d3886719e61cdc95af0823",
+      "size": 2002964,
+      "modrinth": "https://modrinth.com/project/vanilla-exp",
+      "license": "LicenseRef-All-Rights-Reserved"
+    }
+  ]
+}

@@ -28,6 +28,34 @@ Pensé pour **jouer et streamer** sans sacrifier les FPS.
 
 C'est tout. L'installateur **sauvegarde d'abord tes anciens fichiers** dans un dossier `backup-<date>`, puis télécharge tout depuis Modrinth et applique les réglages.
 
+### 🐢 PC modeste ou Mac ? Prends la version Low
+
+Même pack, mêmes shaders, réglé pour tourner sur un portable ou un Mac (testé sur un MacBook Pro M3 avec 8 Go).
+
+| | Version normale | Version Low |
+|---|---|---|
+| 🪟 Windows | `install.bat` | **`install-low.bat`** |
+| 🍎🐧 macOS / Linux | `bash install.sh` | **`bash install.sh --low`** |
+| 📦 Prism / Modrinth App | `MinecraftSettings-26.3.mrpack` | **`MinecraftSettings-26.3-Low.mrpack`** |
+
+<details>
+<summary>🔧 <b>Ce qui change dans la version Low</b></summary>
+
+<br>
+
+| Réglage | Normal | Low | Pourquoi |
+|---|---|---|---|
+| [RenderScale](https://modrinth.com/mod/renderscale) | – | Shaders calculés à **50 %** | Le plus gros gain : 4× moins de pixels à calculer, interface toujours nette |
+| Textures | Faithful 32x | [Vanilla Experience+](https://modrinth.com/resourcepack/vanilla-exp) (16x) | 4× moins de mémoire. Faithful reste installé, activable dans les packs |
+| Shader | HIGH, ombres 160 | **MEDIUM**, ombres 128 | Même rendu, ombres un peu moins fines |
+| Distant Horizons | 192 chunks, 6 threads | **64 chunks** (~1000 blocs), **2 threads** | Laisse le processeur au jeu |
+| Distance de rendu | 8 chunks | **6 chunks** | Distant Horizons prend le relais |
+
+**Ajuster la netteté :** Options → Vidéo → **RenderScale** → *Shader scale factor*. Monte à `0.6`–`0.7` si c'est flou, descends à `0.4` si ça rame. Sans shaders (touche <kbd>K</kbd>), l'image repasse en pleine résolution.
+
+**Mémoire :** donne **4 Go** à Minecraft (launcher → Configurations → Plus d'options → `-Xmx4G`), et ferme Chrome avant de jouer si tu n'as que 8 Go.
+</details>
+
 <details>
 <summary>💡 <b>Tu utilises Prism Launcher ou Modrinth App ?</b></summary>
 

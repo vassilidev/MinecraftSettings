@@ -1,19 +1,22 @@
 #!/usr/bin/env bash
 # Installateur "Minecraft Settings 26.3" (macOS / Linux)
 # Telecharge les mods / packs depuis Modrinth (hash verifie), puis applique les reglages.
-# Usage : bash install.sh [--game-dir CHEMIN] [--keep-options] [--no-prompt]
+# Usage : bash install.sh [--game-dir CHEMIN] [--keep-options] [--no-prompt] [--low]
+#   --low : variante PC modeste / Mac (RenderScale, pack 16x, shader MEDIUM, DH 64 chunks)
 set -u
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 GAME_DIR=""
 KEEP_OPTIONS=0
 NO_PROMPT=0
+LOW=0
 
 while [ $# -gt 0 ]; do
   case "$1" in
     --game-dir) GAME_DIR="$2"; shift 2 ;;
     --keep-options) KEEP_OPTIONS=1; shift ;;
     --no-prompt) NO_PROMPT=1; shift ;;
+    --low) LOW=1; shift ;;
     *) echo "Option inconnue : $1"; exit 1 ;;
   esac
 done
@@ -31,6 +34,14 @@ fi
 
 c_ok "=== Minecraft Settings 26.3 ==="
 echo "Minecraft 26.3 + Fabric Loader 0.19.5"
+
+LISTS=("$HERE/files.tsv")
+OVR=("$HERE/overrides")
+if [ "$LOW" -eq 1 ]; then
+  echo "Variante PC modeste (--low)"
+  LISTS+=("$HERE/low/files.tsv")
+  OVR+=("$HERE/low/overrides")
+fi
 
 # --- 1. Choix du dossier du jeu --------------------------------------------
 case "$(uname -s)" in
@@ -85,7 +96,7 @@ mkdir -p "$BACKUP"
 [ -f "$GAME_DIR/options.txt" ] && cp "$GAME_DIR/options.txt" "$BACKUP/options.txt"
 
 # --- 3. Telechargements ----------------------------------------------------
-TOTAL=$(grep -c . "$HERE/files.tsv")
+TOTAL=$(cat "${LISTS[@]}" | grep -c .)
 c_cyan "Telechargement de $TOTAL fichiers depuis Modrinth"
 n=0
 FAILED=""
@@ -108,17 +119,19 @@ while IFS="$(printf '\t')" read -r dir name sha url title; do
   if [ "$ok" -eq 1 ]; then c_ok "  [$n/$TOTAL] $title"
   else c_err "  [$n/$TOTAL] ECHEC : $title"; FAILED="$FAILED\n  - $title"
   fi
-done < "$HERE/files.tsv"
+done < <(cat "${LISTS[@]}")
 
 # --- 4. Reglages -----------------------------------------------------------
 c_cyan "Application des reglages"
 mkdir -p "$GAME_DIR/config" "$GAME_DIR/shaderpacks"
-cp -R "$HERE/overrides/config/." "$GAME_DIR/config/"
-cp "$HERE/overrides/shaderpacks/"* "$GAME_DIR/shaderpacks/"
+for o in "${OVR[@]}"; do
+  cp -R "$o/config/." "$GAME_DIR/config/"
+  cp "$o/shaderpacks/"* "$GAME_DIR/shaderpacks/"
+done
 if [ "$KEEP_OPTIONS" -eq 1 ] && [ -f "$GAME_DIR/options.txt" ]; then
   echo "  options.txt conserve (--keep-options)"
 else
-  cp "$HERE/overrides/options.txt" "$GAME_DIR/options.txt"
+  cp "${OVR[${#OVR[@]}-1]}/options.txt" "$GAME_DIR/options.txt"
   echo "  options.txt applique (touches, video, packs actives)"
 fi
 

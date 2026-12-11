@@ -4,7 +4,8 @@ param(
     [string]$GameDir,
     [switch]$KeepOptions,   # ne pas remplacer options.txt (touches, video...)
     [switch]$DryRun,        # affiche ce qui serait fait sans rien modifier
-    [switch]$NoPrompt       # aucune question (installation automatique)
+    [switch]$NoPrompt,      # aucune question (installation automatique)
+    [switch]$Low            # variante PC modeste / Mac (RenderScale, pack 16x, shader MEDIUM, DH 64 chunks)
 )
 
 $ErrorActionPreference = 'Stop'
@@ -12,11 +13,18 @@ $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $manifest = Get-Content (Join-Path $here 'manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$files = @($manifest.files)
+$ovr = @("$here\overrides")
+if ($Low) {
+    $files += (Get-Content (Join-Path $here 'low\manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json).files
+    $ovr += "$here\low\overrides"
+}
 
 function Write-Step($msg) { Write-Host "`n==> $msg" -ForegroundColor Cyan }
 
 Write-Host "=== $($manifest.name) ===" -ForegroundColor Green
 Write-Host "Minecraft $($manifest.minecraft) + Fabric Loader $($manifest.loaderVersion)"
+if ($Low) { Write-Host "Variante PC modeste (-Low)" -ForegroundColor Yellow }
 
 # --- 1. Choix du dossier du jeu --------------------------------------------
 if (-not $GameDir) {
@@ -51,7 +59,7 @@ if (-not $NoPrompt -and (Get-Process javaw -ErrorAction SilentlyContinue)) {
 
 if ($DryRun) {
     Write-Step "Mode test : rien ne sera modifie"
-    $manifest.files | ForEach-Object { Write-Host ("  {0}/{1}" -f $_.dir, $_.name) }
+    $files | ForEach-Object { Write-Host ("  {0}/{1}" -f $_.dir, $_.name) }
     return
 }
 
@@ -65,16 +73,16 @@ if (Test-Path "$GameDir\config") { Copy-Item "$GameDir\config" "$backup\config" 
 if (Test-Path "$GameDir\options.txt") { Copy-Item "$GameDir\options.txt" "$backup\options.txt" }
 
 # --- 3. Telechargements ----------------------------------------------------
-Write-Step "Telechargement de $($manifest.files.Count) fichiers depuis Modrinth"
+Write-Step "Telechargement de $($files.Count) fichiers depuis Modrinth"
 $failed = @()
 $n = 0
-foreach ($f in $manifest.files) {
+foreach ($f in $files) {
     $n++
     $destDir = Join-Path $GameDir $f.dir
     New-Item -ItemType Directory -Force $destDir | Out-Null
     $dest = Join-Path $destDir $f.name
     if ((Test-Path $dest) -and ((Get-FileHash $dest -Algorithm SHA512).Hash.ToLower() -eq $f.sha512)) {
-        Write-Host ("  [{0}/{1}] {2} (deja present)" -f $n, $manifest.files.Count, $f.title)
+        Write-Host ("  [{0}/{1}] {2} (deja present)" -f $n, $files.Count, $f.title)
         continue
     }
     $ok = $false
@@ -85,19 +93,21 @@ foreach ($f in $manifest.files) {
             if (-not $ok) { Remove-Item $dest -Force }
         } catch { Start-Sleep -Seconds 2 }
     }
-    if ($ok) { Write-Host ("  [{0}/{1}] {2} {3}" -f $n, $manifest.files.Count, $f.title, $f.version) -ForegroundColor Green }
-    else { Write-Host ("  [{0}/{1}] ECHEC : {2}" -f $n, $manifest.files.Count, $f.title) -ForegroundColor Red; $failed += $f }
+    if ($ok) { Write-Host ("  [{0}/{1}] {2} {3}" -f $n, $files.Count, $f.title, $f.version) -ForegroundColor Green }
+    else { Write-Host ("  [{0}/{1}] ECHEC : {2}" -f $n, $files.Count, $f.title) -ForegroundColor Red; $failed += $f }
 }
 
 # --- 4. Reglages -----------------------------------------------------------
 Write-Step "Application des reglages"
 New-Item -ItemType Directory -Force "$GameDir\config", "$GameDir\shaderpacks" | Out-Null
-Copy-Item "$here\overrides\config\*" "$GameDir\config" -Recurse -Force
-Copy-Item "$here\overrides\shaderpacks\*" "$GameDir\shaderpacks" -Force
+foreach ($o in $ovr) {
+    Copy-Item "$o\config\*" "$GameDir\config" -Recurse -Force
+    Copy-Item "$o\shaderpacks\*" "$GameDir\shaderpacks" -Force
+}
 if ($KeepOptions -and (Test-Path "$GameDir\options.txt")) {
     Write-Host "  options.txt conserve (option -KeepOptions)"
 } else {
-    Copy-Item "$here\overrides\options.txt" "$GameDir\options.txt" -Force
+    Copy-Item "$($ovr[-1])\options.txt" "$GameDir\options.txt" -Force
     Write-Host "  options.txt applique (touches, video, packs actives)"
 }
 
