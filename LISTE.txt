@@ -110,5 +110,17 @@ Ordre des packs (du plus prioritaire au moins prioritaire) :
   7. Faithful 32x
   8. Glass Pane Culling Fix (integre a Continuity)
 
+=== Variante PC modeste / Mac (dossier low/) ===
+En plus de tout ce qui precede :
+- RenderScale 2.0.0-beta.1 (dans mods/)
+    fichier : renderscale-2.0.0-beta.1-fabric+26.3.jar
+    lien    : https://modrinth.com/project/renderscale
+- Vanilla Experience+ v2.1 (dans resourcepacks/, remplace Faithful 32x dans l'ordre des packs)
+    fichier : Vanilla Experience+ v2.1.zip
+    lien    : https://modrinth.com/project/vanilla-exp
+Puis copier low/overrides/ par-dessus overrides/ (shader MEDIUM, Distant Horizons 64 chunks,
+distance de rendu 6, RenderScale a 50 % avec les shaders).
+Installation automatique : install-low.bat (Windows) ou bash install.sh --low (macOS/Linux).
+
 Installation automatique : install.bat (Windows) ou bash install.sh (macOS/Linux).
 Explications completes : README.md
