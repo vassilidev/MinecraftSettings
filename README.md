@@ -8,7 +8,7 @@ Pensé pour **jouer et streamer** sans sacrifier les FPS.
 
 ![Minecraft](https://img.shields.io/badge/Minecraft-26.3-62B47A?style=for-the-badge)
 ![Fabric](https://img.shields.io/badge/Fabric-0.19.5-DBB68B?style=for-the-badge)
-![Mods](https://img.shields.io/badge/Mods-21-5865F2?style=for-the-badge)
+![Mods](https://img.shields.io/badge/Mods-22-5865F2?style=for-the-badge)
 ![Packs](https://img.shields.io/badge/Packs-7-E67E22?style=for-the-badge)
 ![OS](https://img.shields.io/badge/Windows%20·%20macOS%20·%20Linux-gray?style=for-the-badge)
 
@@ -26,7 +26,7 @@ Pensé pour **jouer et streamer** sans sacrifier les FPS.
 | **2** | ▶️ **Installer** | 🪟 **Windows** : double-clic sur **`install.bat`**<br>🍎🐧 **macOS / Linux** : `bash install.sh` dans un terminal |
 | **3** | 🎮 **Jouer** | Choisis ton dossier de jeu dans la liste, puis lance Fabric 26.3 |
 
-C'est tout. L'installateur **sauvegarde d'abord tes anciens fichiers** dans un dossier `backup-<date>`, puis télécharge tout depuis Modrinth et applique les réglages.
+C'est tout. L'installateur **sauvegarde d'abord tes anciens fichiers** dans un dossier `backup-<date>`, puis télécharge tout depuis Modrinth (et GitHub pour CraftSync) et applique les réglages.
 
 ### 🐢 PC modeste ou Mac ? Prends la version Low
 
@@ -161,6 +161,18 @@ La vitrine apparaît devant toi, vers le sud. Pour la refaire au même endroit :
 
 ---
 
+## ☁️ Tes mondes sur tous tes PC
+
+**[CraftSync](https://github.com/vassilidev/CraftSync)** garde tes mondes solo identiques sur tous tes ordinateurs, grâce à un dépôt GitHub **privé** sur ton compte.
+
+1. Ouvre **Solo**, puis clique sur le **nuage ☁** en haut à droite.
+2. Suis le guide : il t'aide à connecter GitHub, une seule fois par PC.
+3. Clique sur **Synchroniser** à côté d'un monde. Il est envoyé à chaque sauvegarde, et l'autre PC récupère la dernière version avant que tu joues.
+
+Sur un nouveau PC : nuage ☁ → **Récupérer une map**. Rien n'est jamais écrasé : si un monde a été joué sur deux PC sans synchro, le mod te demande laquelle continuer et garde l'autre comme un monde à part.
+
+---
+
 ## 📦 Le détail du pack
 
 <details>
@@ -221,6 +233,16 @@ La vitrine apparaît devant toi, vers le sud. Pour la refaire au même endroit :
 | [Zoomify](https://modrinth.com/mod/zoomify) | Zoom fluide |
 | [Freecam](https://modrinth.com/mod/freecam) | Caméra libre |
 | [AmbientSounds](https://modrinth.com/mod/ambientsounds) | Sons d'ambiance selon le biome, l'heure et la météo |
+</details>
+
+<details>
+<summary><b>☁️ Sauvegarde</b> (1 mod)</summary>
+
+<br>
+
+| Mod | À quoi il sert |
+|---|---|
+| [CraftSync](https://github.com/vassilidev/CraftSync) | Tes mondes solo synchronisés entre tes PC, via un dépôt GitHub privé |
 </details>
 
 <details>
@@ -308,7 +330,7 @@ Remets le contenu du dossier `backup-<date>` (dans ton dossier de jeu) à sa pla
 
 Tous les mods, packs et shaders appartiennent à leurs auteurs.
 <br>
-Ce dépôt ne contient **que des réglages et un installateur** : chaque fichier est téléchargé depuis sa page officielle **Modrinth**, avec une empreinte vérifiée.
+Ce dépôt ne contient **que des réglages et un installateur** : chaque fichier est téléchargé depuis sa page officielle (**Modrinth**, ou **GitHub** pour CraftSync), avec une empreinte vérifiée.
 <br>
 **Soutiens les créateurs sur leurs pages !**
 

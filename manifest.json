@@ -28,6 +28,17 @@
                   },
                   {
                       "dir":  "mods",
+                      "name":  "craftsync-0.2.0.jar",
+                      "title":  "CraftSync",
+                      "version":  "0.2.0",
+                      "url":  "https://github.com/vassilidev/CraftSync/releases/download/v0.2.0/craftsync-0.2.0.jar",
+                      "sha512":  "62d7dc4eb40c8f8c0d580ec7eae6b35bc66ed27b8163b7b36903818b78ef075b4cdb408b439f90dfbfa59ed147555667edf8ab4519c8f05c71906ee7315e0181",
+                      "size":  3460356,
+                      "modrinth":  "https://github.com/vassilidev/CraftSync",
+                      "license":  "MIT"
+                  },
+                  {
+                      "dir":  "mods",
                       "name":  "CreativeCore_FABRIC_v2.14.24_mc26.3.jar",
                       "title":  "CreativeCore",
                       "version":  "2.14.24",

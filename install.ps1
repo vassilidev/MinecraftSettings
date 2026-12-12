@@ -1,5 +1,5 @@
 # Installateur "Minecraft Settings 26.3"
-# Telecharge les mods / packs depuis Modrinth (hash verifie), puis applique les reglages.
+# Telecharge les mods / packs (Modrinth, GitHub pour CraftSync ; hash verifie), puis applique les reglages.
 param(
     [string]$GameDir,
     [switch]$KeepOptions,   # ne pas remplacer options.txt (touches, video...)
@@ -73,7 +73,7 @@ if (Test-Path "$GameDir\config") { Copy-Item "$GameDir\config" "$backup\config" 
 if (Test-Path "$GameDir\options.txt") { Copy-Item "$GameDir\options.txt" "$backup\options.txt" }
 
 # --- 3. Telechargements ----------------------------------------------------
-Write-Step "Telechargement de $($files.Count) fichiers depuis Modrinth"
+Write-Step "Telechargement de $($files.Count) fichiers"
 $failed = @()
 $n = 0
 foreach ($f in $files) {

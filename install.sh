@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installateur "Minecraft Settings 26.3" (macOS / Linux)
-# Telecharge les mods / packs depuis Modrinth (hash verifie), puis applique les reglages.
+# Telecharge les mods / packs (Modrinth, GitHub pour CraftSync ; hash verifie), puis applique les reglages.
 # Usage : bash install.sh [--game-dir CHEMIN] [--keep-options] [--no-prompt] [--low]
 #   --low : variante PC modeste / Mac (RenderScale, pack 16x, shader MEDIUM, DH 64 chunks)
 set -u
@@ -97,7 +97,7 @@ mkdir -p "$BACKUP"
 
 # --- 3. Telechargements ----------------------------------------------------
 TOTAL=$(cat "${LISTS[@]}" | grep -c .)
-c_cyan "Telechargement de $TOTAL fichiers depuis Modrinth"
+c_cyan "Telechargement de $TOTAL fichiers"
 n=0
 FAILED=""
 while IFS="$(printf '\t')" read -r dir name sha url title; do
